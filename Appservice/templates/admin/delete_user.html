@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete User</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 50px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        h2 { text-align: center; color: #00796b; }
+        p { text-align: center; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #00796b; color: white; border: none; border-radius: 5px; cursor: pointer; text-align: center; }
+        .btn:hover { background-color: #004d40; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Delete User</h2>
+    <p>Are you sure you want to delete user <strong>{{ user.username }}</strong>?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn">Confirm Delete</button>
+        <a href="{% url 'manage_users' %}" class="btn" style="background-color: #c62828;">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

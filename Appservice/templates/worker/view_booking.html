@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #e0f7fa; /* Light background color */
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #00796b;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #00796b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0f7fa;
+        }
+
+        /* Responsive table */
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 15px;
+            }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                padding-left: 50%;
+                position: relative;
+            }
+
+            td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 15px;
+                font-weight: bold;
+                color: #00796b;
+            }
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-button a {
+            text-decoration: none;
+            background-color: #00796b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button a:hover {
+            background-color: #004d40;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Booking Details</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Customer Name</th>
+                <th>Phone Number</th>
+                <th>Address</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td data-label="Customer Name">{{ booking.Customer_name }}</td>
+                <td data-label="Phone Number">{{ booking.phone_number }}</td>
+                <td data-label="Address">{{ booking.address }}</td>
+                <td data-label="Category">{{ booking.Category.name }}</td>
+                <td data-label="Date">{{ booking.date }}</td>
+                <td data-label="Time">{{ booking.time }}</td>
+                <td data-label="Created At">{{ booking.created_at }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No bookings found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+<!--    <div class="back-button">-->
+<!--        <a href="{% url 'dashboard' %}">Back to Home</a>-->
+<!--    </div>-->
+</div>
+
+</body>
+</html>

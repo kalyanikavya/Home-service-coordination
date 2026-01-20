@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <title>Home</title>
+    <style>
+        .jumbotron {
+    padding: 40px 20px; /* Add padding for spacing */
+    background-color: #e9ecef; /* Light grey background */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    text-align: center; /* Center the text content */
+}
+
+.jumbotron h1 {
+    font-size: 2.5em; /* Larger font size for the main heading */
+    color: #343a40; /* Dark grey color */
+    margin-bottom: 15px;
+    font-weight: 700; /* Bold font weight */
+}
+
+.jumbotron h4 {
+    font-size: 1.5em; /* Smaller font size for the subheading */
+    color: #6c757d; /* Lighter grey color */
+    font-weight: 500; /* Medium font weight */
+    margin-bottom: 0; /* Remove bottom margin */
+}
+
+        /* Adjustments for smaller devices */
+        @media (max-width: 768px) {
+            .col-lg-6 {
+                padding-left: 0;
+            }
+        }
+
+        .reduced-size {
+            width: 300px; /* Adjust the maximum width as per your requirement */
+            height: 200px; /* Maintain aspect ratio */
+        }
+
+        /* Adjust the position of carousel indicators */
+        .carousel-indicators {
+            bottom: 1px;
+        }
+
+        /* Custom class to adjust image size */
+        .carousel-image {
+            max-width: 100%; /* Adjust the width as per your requirement */
+            max-height: 300px; /* Adjust the height as per your requirement */
+            object-fit: cover;
+            margin: auto;
+        }
+
+        /* Custom styles for the captions */
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+        }
+
+
+
+        .gallery {
+    padding: 20px;
+    margin: 50px auto;
+    max-width: 1200px;
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.gallery .img-thumbnail {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gallery h1 {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.gallery p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Media query for small devices */
+@media (max-width: 768px) {
+    .gallery h1 {
+        font-size: 1.5em;
+    }
+
+    .gallery p {
+        font-size: 1em;
+    }
+
+    .gallery {
+        padding: 15px;
+    }
+}
+
+/* Media query for very small devices */
+@media (max-width: 576px) {
+    .gallery {
+        padding: 10px;
+    }
+
+    .gallery h1 {
+        font-size: 1.25em;
+    }
+
+    .gallery p {
+        font-size: 0.9em;
+    }
+}
+
+
+.gallery-card {
+    margin: 50px auto;
+    max-width: 1200px;
+}
+
+.card-deck .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.card-deck .card img {
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.card-deck .card img:hover {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+/* Media query for small devices */
+@media (max-width: 768px) {
+    .card-deck {
+        flex-direction: column;
+    }
+
+    .card-deck .card {
+        margin-bottom: 20px;
+    }
+}
+
+.card-heading {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: #333;
+    font-weight: 600;
+}
+.carousel{
+    margin-bottom:1px;
+      padding: 1px;
+    margin: 15px auto;
+    }
+    </style>
+</head>
+<body>
+    {% extends 'base.html' %}
+    {% block content %}
+    <div class ="carousel">
+    <div id="customCarousel" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#customCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#customCarousel" data-slide-to="1"></li>
+            <li data-target="#customCarousel" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img class="d-block w-100 carousel-image" src="media/slide1.jpg" alt="First slide">
+<!--                <div class="carousel-caption d-none d-md-block">-->
+<!--                    <h5>First Slide Caption</h5>-->
+<!--                    <p>Some representative placeholder content for the first slide.</p>-->
+<!--                </div>-->
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100 carousel-image" src="media/slide/caraousal2.jpg" alt="Second slide">
+<!--                <div class="carousel-caption d-none d-md-block">-->
+<!--                    <h5>Second Slide Caption</h5>-->
+<!--                    <p>Some representative placeholder content for the second slide.</p>-->
+<!--                </div>-->
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100 carousel-image" src="media/slide/carousal1.jpg" alt="Third slide">
+<!--                <div class="carousel-caption d-none d-md-block">-->
+<!--                    <h5>Third Slide Caption</h5>-->
+<!--                    <p>Some representative placeholder content for the third slide.</p>-->
+<!--                </div>-->
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-target="#customCarousel" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-target="#customCarousel" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <div class="jumbotron">
+        <h1 style="text-align:center" class="display-4">Our Professional Home Services</h1>
+         <h4 style="text-align:center" class="display-7">It's important to know you can trust the people you allow into your home!</h4>
+    </div>
+
+
+
+    <div class="gallery">
+    <div class="container">
+  <div class="row">
+    <div class="col">
+        <img src="media/card.jpg" class="img-thumbnail" alt="...">
+
+    </div>
+    <div class="col">
+      <h1>Our Employees Are House Cleaning Pros</h1>
+        <p> Our dedicated team at Kings Cleaning comprises expert home cleaning professionals who are background-checked, insured, and bonded. Their extensive experience and attention to detail ensure exceptional service delivery. With a commitment to excellence, they transform your home into a spotless sanctuary, providing peace of mind and a welcoming environment for you and your loved ones</p>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div>
+
+
+    <div class="gallery-card">
+    <div class="container">
+         <h2 class="card-heading">Most Booked Services</h2>
+        <div class="card-deck">
+            <div class="card">
+                <img src="media/ac repair.jpg" class="card-img-top" alt="Image 1">
+            </div>
+            <div class="card">
+                <img src="media/facial-threading.jpg" class="card-img-top" alt="Image 2">
+            </div>
+            <div class="card">
+                <img src="media/fan repair.jpeg" class="card-img-top" alt="Image 3">
+            </div>
+            <div class="card">
+                <img src="media/Washing-Machine.jpg" class="card-img-top" alt="Image 4">
+            </div>
+            <div class="card">
+                <img src="media/hairspa.jpg" class="card-img-top" alt="Image 5">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <div class="gallery-card">
+    <div class="container">
+         <h2 class="card-heading">Quick Home Repairs</h2>
+        <div class="card-deck">
+            <div class="card">
+                <img src="media/carpenter.jpg" class="card-img-top" alt="Image 1">
+            </div>
+            <div class="card">
+                <img src="media/gas repair.jpg" class="card-img-top" alt="Image 2">
+            </div>
+            <div class="card">
+                <img src="media/beauty.jpg" class="card-img-top" alt="Image 3">
+            </div>
+            <div class="card">
+                <img src="media/plumber.jpg" class="card-img-top" alt="Image 4">
+            </div>
+            <div class="card">
+                <img src="media/Washing-Machine.jpg" class="card-img-top" alt="Image 5">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Feedback</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        h2 { text-align: center; color: #00796b; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 12px; text-align: left; }
+        th { background-color: #00796b; color: #fff; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .actions { margin-top: 20px; text-align: center; }
+        .btn { padding: 10px 20px; background-color: #00796b; color: white; border: none; border-radius: 5px; cursor: pointer; text-align: center; display: inline-block; }
+        .btn:hover { background-color: #004d40; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Feedback List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Ratings</th>
+                <th>Message</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in feedback_list %}
+                <tr>
+                    <td>{{ feedback.name }}</td>
+                    <td>{{ feedback.ratings }} stars</td>
+                    <td>{{ feedback.message }}</td>
+                    <td>{{ feedback.created_at }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align: center;">No feedback available.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="actions">
+        <a href="{% url 'admin_dashboard' %}" class="btn">Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

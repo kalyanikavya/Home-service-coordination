@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .banner {
+    background-image: url('media/slide/aboutus.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.banner h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .banner {
+        height: 200px;
+    }
+
+    .banner h1 {
+        font-size: 2rem;
+    }
+}
+
+
+.content-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+.image-container {
+    flex: 1;
+    max-width: 50%;
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.text-container {
+    flex: 1;
+    max-width: 50%;
+}
+
+.text-container h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.text-container p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .content-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .image-container, .text-container {
+        max-width: 100%;
+    }
+
+    .text-container h2 {
+        font-size: 1.8rem;
+    }
+
+    .text-container p {
+        font-size: 0.95rem;
+    }
+}
+
+.custom-column {
+      background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    color:white;
+    }
+     .custom-column h1,
+  .custom-column h2 {
+    color: #333;
+  }
+.custom-column p {
+    color: #666;
+  }
+    .container {
+    max-width: 990px;
+    margin: 0 auto;
+    padding: 50px;
+  }
+
+    .new{
+    background-color:white;
+
+   }
+   .custom-button {
+    background-color: #007bff;
+    border-color: red;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+.custom-button:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+
+    </style>
+</head>
+<body>
+
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="banner">
+    <h1>About Us</h1>
+</div>
+
+<div class="content-section">
+    <div class="image-container">
+        <img src="media/slide/caraousal2.jpg" alt="About Us">
+    </div>
+    <div class="text-container">
+        <h2> More about Us</h2>
+        <p>
+            Welcome to our home service platform! We provide top-quality home services ranging from cleaning,
+            plumbing, electrical work, and more. Our dedicated professionals are vetted and trained to ensure
+            you receive the best experience possible. Whether you need help with routine maintenance or have
+            an emergency, we’ve got you covered. Your satisfaction is our priority.<br>
+             Welcome to our home service platform! We provide top-quality home services ranging from cleaning,
+            plumbing, electrical work, and more. Our dedicated professionals are vetted and trained to ensure
+            you receive the best experience possible. Whether you need help with routine maintenance or have
+            an emergency, we’ve got you covered. Your satisfaction is our priority.
+
+        </p>
+    </div>
+</div>
+
+
+<div class="new">
+ <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="custom-column">
+          <h1>Highest Level of Patient Care and Treatment</h1>
+          <p>Our Centres of Excellence ensure that every aspect of your care is seamless and the team of experts work together to provide the care you need with our best clinical experts & latest technology.</p>
+            <button class="btn btn-primary custom-button">Book an Appoinment</button>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="custom-column">
+          <h2>Care & wellness of people Across the world</h2>
+          <p>We have best in class specalists who are experts in their respective domains of medical service. We serve the patients with the help of highly qualified, nationally and internationally experienced doctors with Social commitment ensuring affordable cost of treatment..</p>
+                <button class="btn btn-primary custom-button">Contact Us</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
+
+</body>
+</html>

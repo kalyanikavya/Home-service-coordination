@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('media/carpenter.jpg'); /* Replace with your image URL */
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #fff;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            color: #ffd700; /* Golden color */
+        }
+
+        .profile-details {
+            margin-bottom: 20px;
+        }
+
+        .profile-details p {
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .profile-details span {
+            font-weight: normal;
+            color: #ddd;
+        }
+
+        .profile-actions {
+            text-align: center;
+        }
+
+        .profile-actions a {
+            text-decoration: none;
+            color: #ffd700;
+            padding: 10px 20px;
+            border: 2px solid #ffd700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .profile-actions a:hover {
+            background-color: #ffd700;
+            color: #333;
+        }
+
+        .no-user {
+            text-align: center;
+            color: #ff4c4c; /* Light red */
+        }
+
+        .homepage-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .homepage-link a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .homepage-link a:hover {
+            color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 15px;
+                max-width: 90%;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .profile-details p {
+                font-size: 0.9rem;
+            }
+
+            .profile-actions a {
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-container {
+                padding: 10px;
+                max-width: 100%;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            .profile-details p {
+                font-size: 0.8rem;
+            }
+
+            .profile-actions a {
+                font-size: 0.8rem;
+                padding: 7px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        {% if user %}
+            <h2>User Profile</h2>
+            <div class="profile-details">
+                <p>Username: <span>{{ user.username }}</span></p>
+                <p>First Name: <span>{{ user.first_name }}</span></p>
+                <p>Last Name: <span>{{ user.last_name }}</span></p>
+                <p>Email: <span>{{ user.email }}</span></p>
+            </div>
+            <div class="profile-actions">
+                <a href="{% url 'editprofile' %}">Edit Profile</a>
+                <a href="{% url 'password' %}">Change Password</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        {% else %}
+            <div class="no-user">
+                <h2>No User Logged In</h2>
+                <p>Please <a href="{% url 'login' %}">log in</a> to view your profile.</p>
+            </div>
+        {% endif %}
+    </div>
+    <div class="homepage-link">
+        <a href="{% url 'home' %}">Back to Homepage</a> <!-- Homepage link -->
+    </div>
+</body>
+</html>
+

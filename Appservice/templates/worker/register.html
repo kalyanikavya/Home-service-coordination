@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Registration</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff7e5f, #feb47b); /* Gradient background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 350px; /* Reduced form width */
+      width: 100%;
+    }
+
+    h3 {
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 1.6em; /* Slightly smaller font size */
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    button:hover {
+      background-color: #218838;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      background-color: #1e7e34;
+      transform: translateY(0);
+    }
+
+    .message {
+      color: red;
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .btn-link {
+      display: block;
+      margin-top: 20px;
+      color: #007bff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      transition: color 0.3s, text-decoration 0.3s;
+    }
+
+    .btn-link:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      form {
+        padding: 15px;
+      }
+
+      input {
+        font-size: 14px;
+        padding: 8px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form action="{% url 'workerreg' %}" method="post">
+    <h3>WorkerRegistration Form</h3>
+    {% csrf_token %}
+
+    <!-- Display error or success messages -->
+    {% if messages %}
+      <div class="message">
+        {% for message in messages %}
+          <p class="{% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <label for="fname">First Name</label>
+    <input type="text" id="fname" name="fname" required>
+
+    <label for="lname">Last Name</label>
+    <input type="text" id="lname" name="lname" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="uname">User Name</label>
+    <input type="text" id="uname" name="uname" required>
+
+    <label for="pass1">Password</label>
+    <input type="password" id="pass1" name="pass1" required>
+
+    <label for="pass2">Confirm Password</label>
+    <input type="password" id="pass2" name="pass2" required>
+
+    <button type="submit">Register Now</button>
+
+    <p>or</p>
+    <a href="{% url 'worker_login' %}" class="btn-link">Login</a>
+  </form>
+</body>
+</html>

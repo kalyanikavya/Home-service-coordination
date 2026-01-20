@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #e9ecef;
+      margin: 0;
+      padding: 0;
+    }
+    .edit-profile-container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      border: 1px solid #dee2e6;
+    }
+    h2 {
+      text-align: center;
+      color: #495057;
+      margin-bottom: 30px;
+      font-size: 2.2em;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #343a40;
+    }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ced4da;
+      box-sizing: border-box;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background-color: #218838;
+      transform: translateY(-2px);
+    }
+    button:active {
+      background-color: #1e7e34;
+      transform: translateY(0);
+    }
+    .link-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .link-container a {
+      color: #007bff;
+      text-decoration: none;
+      font-size: 1em;
+      font-weight: 500;
+    }
+    .link-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="edit-profile-container">
+    <h2>Edit Profile</h2>
+    <form method="POST" action="{% url 'edit_worker_profile' %}">
+      {% csrf_token %}
+      <label for="fname">First Name</label>
+      <input type="text" id="fname" name="fname" value="{{ worker.first_name }}">
+
+      <label for="lname">Last Name</label>
+      <input type="text" id="lname" name="lname" value="{{ worker.last_name }}">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{ worker.email }}">
+
+      <button type="submit">Update Profile</button>
+    </form>
+    <div class="link-container">
+      <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

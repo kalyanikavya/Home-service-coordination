@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Dashboard</title>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f7f9fc; /* Light background color */
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard-container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 40px;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ddd;
+    }
+
+    .dashboard-header {
+      text-align: center;
+      padding-bottom: 30px;
+      border-bottom: 2px solid #e2e6e9;
+    }
+
+    .dashboard-header h1 {
+      font-size: 2.8em;
+      color: #343a40;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .dashboard-header p {
+      font-size: 1.2em;
+      color: #495057;
+      margin-top: 10px;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .dashboard-actions a {
+      flex: 1 1 200px;
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 1.1em;
+      color: #fff;
+      background: linear-gradient(45deg, #007bff, #0056b3); /* Gradient background */
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .dashboard-actions a:hover {
+      background: linear-gradient(45deg, #0056b3, #003d7a); /* Darker gradient on hover */
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .dashboard-actions a:active {
+      background: linear-gradient(45deg, #003d7a, #002b5e); /* Even darker gradient on click */
+      transform: translateY(0);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .dashboard-actions a.disabled {
+      background: #6c757d;
+      pointer-events: none;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <h1>Hello, {{ worker_name }}</h1>
+      <p>Welcome to your dashboard. Manage your profile and bookings here.</p>
+    </div>
+    <div class="dashboard-actions">
+      <a href="{% url 'view_worker_profile' %}">View Profile</a>
+      <a href="{% url 'edit_worker_profile' %}">Edit Profile</a>
+      <a href="{% url 'change_worker_password' %}">Change Password</a>
+      <a href="{% url 'view_booking' %}">View Booked Users</a>
+      <a href="{% url 'worker_logout' %}">Logout</a>
+    </div>
+  </div>
+</body>
+</html>
